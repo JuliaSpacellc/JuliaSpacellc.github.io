@@ -175,6 +175,8 @@ h2{max-width:17ch;padding-bottom:.08em;margin-bottom:-.08em;font-size:clamp(40px
 .search input:focus{outline:none;box-shadow:inset 0 0 0 2px var(--blue)}
 .segwrap{max-width:100%;overflow-x:auto;scrollbar-width:none;border-radius:12px}
 .segwrap::-webkit-scrollbar{display:none}
+.segwrap.fl,.segwrap.fr{-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--fl,0px),#000 calc(100% - var(--fr,0px)),transparent)}
+.segwrap.fl{--fl:30px}.segwrap.fr{--fr:30px}
 .seg{position:relative;display:inline-flex;padding:3px;border-radius:12px;background:rgba(118,118,128,.12)}
 .seg .thumb{position:absolute;top:3px;bottom:3px;left:0;width:var(--w,0);transform:translateX(var(--x,0));border-radius:9px;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.12),0 3px 1px rgba(0,0,0,.04);transition:transform .45s var(--ease),width .45s var(--ease)}
 .seg button{position:relative;z-index:1;height:38px;padding:0 15px;border:0;border-radius:9px;background:none;color:var(--ink);font-size:14px;font-weight:500;white-space:nowrap;cursor:pointer}
@@ -193,6 +195,7 @@ html:not(.js) .seg button[aria-pressed="true"]{background:#fff}
 .badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:980px;font-size:12px;font-weight:600;letter-spacing:-.005em}
 .badge.gold{background:linear-gradient(90deg,#fff1d0,#ffe1ad);color:#7a4d00}
 .badge.rv{background:#e8f1ff;color:#0058b9}
+.badge.pp{background:#f1ecff;color:#5530b8}
 .pubs .empty{grid-template-columns:1fr;color:var(--ink2)}
 .pubfoot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-top:22px}
 .count{font-size:14px;color:var(--ink3)}
@@ -437,7 +440,7 @@ html:not(.js) .seg button[aria-pressed="true"]{background:#fff}
   <div class="wrap">
     <p class="eyebrow grad reveal">Publications</p>
     <h2 class="reveal">23 peer-reviewed publications.</h2>
-    <p class="lead reveal">10 journal and magazine articles, 12 conference papers and 1 IET book chapter, plus manuscripts under review. One filed patent application.</p>
+    <p class="lead reveal">10 journal and magazine articles, 12 conference papers and 1 IET book chapter, plus 4 arXiv preprints and manuscripts under review. One filed patent application.</p>
     <div class="pubbar">
       <label class="search"><span class="skip">Search publications</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg><input id="q" type="search" placeholder="Search by title, venue or topic" autocomplete="off"></label>
       <div class="segwrap"><div class="seg" id="seg" role="group" aria-label="Filter by type">
@@ -446,6 +449,7 @@ html:not(.js) .seg button[aria-pressed="true"]{background:#fff}
         <button type="button" data-f="J" aria-pressed="false">Journal</button>
         <button type="button" data-f="C" aria-pressed="false">Conference</button>
         <button type="button" data-f="B" aria-pressed="false">Book<span class="xs-hide"> chapter</span></button>
+        <button type="button" data-f="P" aria-pressed="false">Preprints</button>
         <button type="button" data-f="S" aria-pressed="false">Under review</button>
       </div></div>
     </div>
@@ -533,6 +537,10 @@ const PUBS = [
 ["J9","J","Shape Adaptive Reconfigurable Holographic Surfaces","J. Jalali, M. Darabi, R. C. de Lamare","IEEE Communications Magazine, 2026","10.1109/MCOM.001.2600166"],
 ["J8","J","Toward Sustainable Future Wireless Networks: Power Reduction and Energy Harvesting Strategies","M. C. Parker, …, J. Jalali, …, J. Famaey","IEEE Open Journal of the Communications Society, vol. 7, 2026","10.1109/OJCOMS.2026.3707318"],
 ["J7","J","Miniature UAV-Aided Cooperative THz Networks With Reconfigurable Energy Harvesting Holographic Surfaces","Y. Song, J. Jalali, Y. Qin, F. Lemic, M. Darabi, N. Devroye","IEEE Internet of Things Journal, vol. 13, no. 2, 2026","10.1109/JIOT.2025.3619874"],
+["arXiv","P","Feeding Back Only What the Orbit Cannot Predict: Ephemeris-Aided Learned CSI Feedback for LEO Satellite Downlinks","J. Jalali, M. Darabi, F. Bagci, N. Devroye","arXiv:2612.14136, 2026","arXiv:2612.14136"],
+["arXiv","P","From Reconfigurable Intelligent Surfaces to Reconfigurable Holographic Surfaces: A Comprehensive Survey for Future Wireless Networks","J. Jalali, M. Darabi, R. C. de Lamare, M. Di Renzo","arXiv:2612.12230, 2026","arXiv:2612.12230"],
+["arXiv","P","Label-Free Performance Monitoring of Wireless Foundation Models: Error Estimation, Drift Detection, and Estimator Selection in O-RAN","M. Darabi, J. Jalali, M. Erol-Kantarci, H. Tabassum","arXiv:2611.40117, 2026","arXiv:2611.40117"],
+["arXiv","P","Interpretability Analysis of End-to-End Learned CSI Feedback for Precoding-Oriented Massive MIMO","R. Bucchignani, F. Bagci, J. Jalali, N. Devroye","arXiv:2611.04927, 2026","arXiv:2611.04927"],
 ["J6","J","Placement, Orientation, and Resource Allocation Optimization for Cell-Free OIRS-aided OWC Network","J. Jalali, H. Tabassum, J. Famaey, W. Saad, M. Uysal","IEEE Transactions on Vehicular Technology, 2025","10.1109/TVT.2025.3538334"],
 ["J5","J","Energy-Efficient THz NOMA for SWIPT-Aided Miniature UAV Networks","J. Jalali, A. Khalili, H. Tabassum, R. Berkvens, J. Famaey, W. Saad","IEEE Communications Letters, vol. 28, no. 5, 2024","10.1109/LCOMM.2024.3372471"],
 ["J4","J","IRS-Based Energy Efficiency and Admission Control Maximization for IoT Users With Short Packet Lengths","J. Jalali, A. Khalili, A. Rezaei, R. Berkvens, M. Weyn, J. Famaey","IEEE Transactions on Vehicular Technology, vol. 72, no. 9, 2023","10.1109/TVT.2023.3266424"],
@@ -564,15 +572,16 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">"
 const ul = d.getElementById('pubs'), q = d.getElementById('q'), cnt = d.getElementById('count'), allBtn = d.getElementById('allBtn');
 const seg = d.getElementById('seg'), segBtns = [...seg.querySelectorAll('button')];
 const LIMIT = 8;
+const KW = { P: ' preprint arxiv', S: ' under review' };
 let filt = 'all', showAll = false;
 function renderPubs() {
   const term = q.value.trim().toLowerCase();
-  const rows = PUBS.filter(p => (filt === 'all' || p[1] === filt) && (!term || (p[2] + ' ' + p[3] + ' ' + p[4]).toLowerCase().includes(term)));
+  const rows = PUBS.filter(p => (filt === 'all' || p[1] === filt) && (!term || (p[2] + ' ' + p[3] + ' ' + p[4] + (KW[p[1]] || '')).toLowerCase().includes(term)));
   const capped = filt === 'all' && !term && !showAll && rows.length > LIMIT;
   const shown = capped ? rows.slice(0, LIMIT) : rows;
   ul.innerHTML = shown.map((p, i) => {
     const rv = p[1] === 'S';
-    return `<li class="pub" style="--i:${Math.min(i, 12)}"><span class="tag">${rv ? 'Rev.' : esc(p[0])}</span><div><span class="t">${esc(p[2])}</span><span class="a">${esc(p[3]).replace('J. Jalali', '<b>J. Jalali</b>')}</span><span class="v"><span>${esc(p[4])}</span>${rv ? '<span class="badge rv">Under review</span>' : ''}${p[5] ? `<a href="https://doi.org/${esc(p[5])}" rel="noopener">DOI ↗</a>` : ''}${p[6] ? `<span class="badge gold">${esc(p[6])}</span>` : ''}</span></div></li>`;
+    return `<li class="pub" style="--i:${Math.min(i, 12)}"><span class="tag">${rv ? 'Rev.' : esc(p[0])}</span><div><span class="t">${esc(p[2])}</span><span class="a">${esc(p[3]).replace('J. Jalali', '<b>J. Jalali</b>')}</span><span class="v"><span>${esc(p[4])}</span>${rv ? '<span class="badge rv">Under review</span>' : ''}${p[1] === 'P' ? '<span class="badge pp">Preprint</span>' : ''}${p[5] ? (p[5].startsWith('arXiv:') ? `<a href="https://arxiv.org/abs/${esc(p[5].slice(6))}" rel="noopener">arXiv ↗</a>` : `<a href="https://doi.org/${esc(p[5])}" rel="noopener">DOI ↗</a>`) : ''}${p[6] ? `<span class="badge gold">${esc(p[6])}</span>` : ''}</span></div></li>`;
   }).join('') || '<li class="pub empty">No publications match that search.</li>';
   cnt.textContent = `Showing ${shown.length} of ${PUBS.length}`;
   allBtn.hidden = !capped;
@@ -589,11 +598,20 @@ segBtns.forEach(b => b.addEventListener('click', () => {
   filt = b.dataset.f;
   segBtns.forEach(x => x.setAttribute('aria-pressed', x === b));
   moveThumb(); renderPubs();
+  segWrap.scrollTo({ left: b.offsetLeft - (segWrap.clientWidth - b.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
 }));
 allBtn.addEventListener('click', () => { showAll = true; renderPubs(); });
 renderPubs(); moveThumb();
-if (d.fonts) d.fonts.ready.then(moveThumb);
-addEventListener('resize', moveThumb);
+const segWrap = seg.parentElement;
+function segFade() {
+  const max = segWrap.scrollWidth - segWrap.clientWidth;
+  segWrap.classList.toggle('fl', segWrap.scrollLeft > 2);
+  segWrap.classList.toggle('fr', max > 2 && segWrap.scrollLeft < max - 2);
+}
+segWrap.addEventListener('scroll', segFade, { passive: true });
+segFade();
+if (d.fonts) d.fonts.ready.then(() => { moveThumb(); segFade(); });
+addEventListener('resize', () => { moveThumb(); segFade(); });
 
 /* ---------- contact ---------- */
 const EMAIL = 'josh@juliaspace.com';
